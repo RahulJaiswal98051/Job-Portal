@@ -27,6 +27,7 @@ class CreateApplicationsTable extends Migration
             $table->foreign('resume_id')->references('id')->on('resumes');
             $table->enum('status',['applied','shortlisted','interview', 'offer', 'rejected', 'hired'])->default('applied');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

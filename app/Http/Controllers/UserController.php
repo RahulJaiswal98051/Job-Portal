@@ -157,6 +157,42 @@ $input['profile'] = null;
 }
 
 
+
+
+    public function editProfile(){
+        $user = auth()->user();
+        return view('pages.profile', compact('user'));
+    }
+
+    public function updateProfile(Request $request){
+        $user = auth()->user(); 
+        
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'gender' => 'required|in:male,female,other',
+            'profile' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $user->name = $request->name;
+        $user->gender = $request->gender;
+        if ($image = $request->file('profile')) {
+            if ($user->profile) {
+                $oldPath = storage_path('app/public/profile/' . $user->profile);
+                if (file_exists($oldPath)) {
+                    unlink($oldPath);
+                }
+            }
+            
+            $profileImage = date('YmdHis') . "_" . $image->getClientOriginalName();
+            $path = $image->storeAs('profile', $profileImage, 'public');
+            $user->profile = $profileImage;
+        }
+
+        $user->save();
+
+        return redirect()->route('profile.edit')->with('success', 'Profile updated successfully');
+    }
+
     public function logout(){
         auth()->logout();
         session()->flush();

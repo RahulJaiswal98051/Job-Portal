@@ -44,8 +44,16 @@ class SiteSettingController extends Controller
             'linkedin' => 'nullable|url|max:255',
         ]);
 
-        $logoFilename = null;
+        $jsonPath = storage_path('app/siteSetting.json');
+        $existingSettings = [];
+        
+        if (File::exists($jsonPath)) {
+            $existingSettings = json_decode(File::get($jsonPath), true);
+        }
 
+        $logoFilename = $existingSettings['site_logo'] ?? null;
+
+        // If a new logo is uploaded, process and save it
         if ($request->hasFile('site_logo')) {
             $logo = $request->file('site_logo');
             $logoFilename = date('YmdHis') . "_" . $logo->getClientOriginalName();
@@ -53,7 +61,7 @@ class SiteSettingController extends Controller
         }
 
         $settings = [
-            'site_logo' => $logoFilename ?? $request->input('site_logo'),
+            'site_logo' => $logoFilename,
             'site_name' => $request->input('site_name'),
             'email' => $request->input('email'),
             'address' => $request->input('address'),
@@ -64,7 +72,6 @@ class SiteSettingController extends Controller
             'linkedin' => $request->input('linkedin'),
         ];
 
-        $jsonPath = storage_path('app/siteSetting.json');
         File::put($jsonPath, json_encode($settings, JSON_PRETTY_PRINT));
 
         return redirect()->route('site-settings')->with('success', 'Site settings updated successfully!');

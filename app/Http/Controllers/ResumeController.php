@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Resume;
+use App\Mail\Application;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade\Pdf;
 
@@ -80,6 +81,7 @@ class ResumeController extends Controller
         ]);
 
         // Save educations
+        
         if (!empty($validated['educations'])) {
             foreach ($validated['educations'] as $index => $education) {
                 $resume->educations()->create([
@@ -297,10 +299,10 @@ public function show(Resume $resume)
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
-        //
-    }
+   public function destroy($id)
+{
+    //
+}
 
     public function downloadPdf(Resume $resume, Request $request)
     {

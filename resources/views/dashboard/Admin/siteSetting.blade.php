@@ -49,10 +49,47 @@
                                            id="site_logo" 
                                            name="site_logo" 
                                            value="{{ old('site_logo', $settings['site_logo'] ?? '') }}"
-                                           placeholder="Select logo">
+                                           placeholder="Select logo"
+                                           accept="image/*"
+                                           onchange="previewLogo(event)">
                                            @error('site_logo')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
+                                    <small class="text-muted d-block mt-1">Maximum file size: 2 MB (JPG, JPEG, PNG, SVG, GIF)</small>
+                                </div>
+                                
+                                <!-- Logo Preview Section -->
+                                <div class="form-group mb-4">
+                                    <label class="form-label">Logo Preview</label>
+                                    <div class="logo-preview-container p-3 border rounded bg-light">
+                                        <!-- Current Logo Preview -->
+                                        @if(!empty($settings['site_logo']))
+                                            <div class="current-logo mb-3">
+                                                <p class="text-muted mb-2">Current Logo:</p>
+                                                <img src="{{ asset('storage/siteLogo/' . $settings['site_logo']) }}" 
+                                                     alt="Current Logo" 
+                                                     class="img-thumbnail" 
+                                                     style="max-height: 150px; max-width: 250px;">
+                                            </div>
+                                        @endif
+                                        
+                                        <!-- New Logo Preview (shown when selecting a new file) -->
+                                        <div class="new-logo-preview" id="newLogoPreview" style="display: none;">
+                                            <p class="text-muted mb-2">New Logo Preview:</p>
+                                            <img id="logoPreviewImg" 
+                                                 src="" 
+                                                 alt="Logo Preview" 
+                                                 class="img-thumbnail" 
+                                                 style="max-height: 150px; max-width: 250px;">
+                                        </div>
+                                        
+                                        <!-- No Logo State -->
+                                        @if(empty($settings['site_logo']))
+                                            <div class="no-logo-message" id="noLogoMessage">
+                                                <p class="text-muted mb-0">No logo uploaded yet. Upload a logo to see preview.</p>
+                                            </div>
+                                        @endif
+                                    </div>
                                 </div>
                                 
                                 <div class="form-group mb-4">

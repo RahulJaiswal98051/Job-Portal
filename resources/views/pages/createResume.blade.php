@@ -150,7 +150,7 @@ $isEdit = isset($resume);
                         </div>
 
                         <div class="text-center mt-4">
-                            <button type="submit" class="btn {{ $isEdit ? 'btn-success' : 'primary' }} btn-lg">
+                            <button type="submit" class="btn- {{ $isEdit ? 'btn-success' : 'primary' }} btn-lg">
                                 <i class="fas {{ $isEdit ? 'fa-sync-alt' : 'fa-save' }}"></i> {{ $isEdit ? 'Update Resume' : 'Create Resume' }}
                             </button>
                         </div>
@@ -282,7 +282,7 @@ function addEducation(degree = '', institution = '', location = '', startDate = 
                 </div>
                 <div class="col-md-2 mb-3">
                     <label class="form-label">GPA</label>
-                    <input type="number" step="0.01" class="form-control" name="educations[${educationCount}][gpa]" value="${gpa}">
+                    <input type="number" step="0.01" min="0" max="4" class="form-control" name="educations[${educationCount}][gpa]" value="${gpa}">
                 </div>
                 <div class="col-md-12 mb-3">
                     <label class="form-label">Description</label>

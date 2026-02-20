@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('profile')->nullable();
             $table->enum('template_type', ['modern', 'classic'])->default('modern');
             $table->timestamps();
+            $table->softDeletes();
         });
 
         // Education table
@@ -40,6 +41,7 @@ return new class extends Migration
             $table->boolean('is_current')->default(false);
             $table->integer('order')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         // Experience table
@@ -55,6 +57,7 @@ return new class extends Migration
             $table->boolean('is_current')->default(false);
             $table->integer('order')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         // Skills table
@@ -66,6 +69,7 @@ return new class extends Migration
             $table->string('category')->nullable();
             $table->integer('order')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         // Projects table
@@ -78,6 +82,7 @@ return new class extends Migration
             $table->string('github_url')->nullable();
             $table->integer('order')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

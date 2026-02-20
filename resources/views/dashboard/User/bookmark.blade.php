@@ -38,7 +38,7 @@
                         </div>
 
                             <div class="job-content">
-                                <h4><a href="job-details.html">{{ $bookmark->job->title }}</a></h4>
+                                <h4><a href="{{ route('jobs.show', $bookmark->job->job_id) }}">{{ $bookmark->job->title }}</a></h4>
                                 <p>{{ $bookmark->job->job_description }}</p>
                                 <ul>
                                     <li><i class="lni lni-website"></i><a href="#"> {{ $bookmark->job->website }}</a></li>
@@ -48,7 +48,13 @@
                             </div>
                             <div class="job-button">
                                 <ul>
-                                    <li><a href="{{ route('jobs.show', $bookmark->job->job_id) }}">Details</a></li>
+                                   <li><a href="{{ route('jobs.show', $bookmark->job->job_id) }}" class="btn">Details</a></li>
+                                    
+                                    <form action="{{ route('jobs.unbookmark', $bookmark->id) }}" method="POST" style="display: inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                    <button type="submit" class="btn"  onclick="return confirm('Are you sure you want to UnBookmark this job?')">UnBookmark</button>
+                                    </form>
                                     <li><span>{{ $bookmark->job->job_type }}</span></li>
                                 </ul>
                             </div>
@@ -60,23 +66,6 @@
             </div>
         </div>
         </div>
-
-        <!-- Pagination -->
-        {{-- <div class="row">
-            <div class="col-12">
-                <div class="pagination center wow fadeInUp" data-wow-delay=".3s">
-                    <ul class="pagination-list">
-                        <li><a href="#"><i class="lni lni-arrow-left"></i></a></li>
-                        <li class="active"><a href="#">1</a></li>
-                        <li><a href="#">2</a></li>
-                        <li><a href="#">3</a></li>
-                        <li><a href="#">4</a></li>
-                        <li><a href="#"><i class="lni lni-arrow-right"></i></a></li>
-                    </ul>
-                </div>
-            </div>
-        </div> --}}
-        <!--/ End Pagination -->
     </div>
 </section>
 <!-- /End Find Job Area -->

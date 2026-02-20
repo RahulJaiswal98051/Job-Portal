@@ -43,6 +43,11 @@
             <div data-i18n="Manage Departments">Manage Organizations</div>
           </a>
         </li>
+        <li class="menu-item {{ request()->routeIs('organizations.createAdmin') ? 'active' : '' }}">
+          <a href="{{ route('organizations.createAdmin') }}" class="menu-link">
+            <div data-i18n="Assign Admin">Assign Admin</div>
+          </a>
+        </li>
       </ul>
     </li>
     @endif

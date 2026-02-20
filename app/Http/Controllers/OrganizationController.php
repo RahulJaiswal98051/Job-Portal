@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Hash;
 use App\Models\Organization;
+use App\Models\User;
 class OrganizationController extends Controller
 {
     /**
@@ -137,10 +139,59 @@ class OrganizationController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+public function destroy($id)
     {
         $organization = Organization::findOrFail($id);
         $organization->delete();
         return redirect()->route('organizations.index')->with('success', 'Organization deleted successfully.');
+    }
+
+    /**
+     * Show the form for creating a new admin.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function createAdmin()
+    {
+        $organizations = Organization::all();
+        return view('pages.createAdmin', compact('organizations'));
+    }
+
+    /**
+     * Store a newly created admin in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function storeAdmin(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8',
+            'confirm_password' => 'required|same:password',
+            'gender' => 'required',
+            'organization_id' => 'required|exists:organizations,organization_id',
+            'profile' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $input['profile'] = null;
+        if ($image = $request->file('profile')) {
+            $profileImage = date('YmdHis') . "_" . $image->getClientOriginalName();
+            $path = $image->storeAs('profile', $profileImage, 'public');
+            $input['profile'] = $profileImage;
+        }
+
+        $user = new User();
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->password = Hash::make($validated['password']);
+        $user->gender = $validated['gender'];
+        $user->organization_id = $validated['organization_id'];
+        $user->role = 'Admin';
+        $user->profile = $input['profile'];
+        $user->save();
+
+        return redirect()->route('organizations.index')->with('success', 'Admin created successfully for the organization.');
     }
 }

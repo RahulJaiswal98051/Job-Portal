@@ -51,28 +51,23 @@
                                 @endif
                             </td>
                             <td>
-                                <div class="dropdown">
-                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                                        <i class="ri-more-2-line"></i>
-                                    </button>
-                                    <div class="dropdown-menu">
-                                        <a class="dropdown-item" href="{{ route('jobs.show', $job->job_id) }}">
-                                            <i class="ri-eye-line me-1"></i> View
-                                        </a>
-                                        <a class="dropdown-item" href="{{ route('jobs.edit', $job->job_id) }}">
-                                            <i class="ri-pencil-line me-1"></i> Edit
-                                        </a>
-                                        <a class="dropdown-item" href="{{ route('applicants.show', $job->job_id) }}">
-                                            <i class="ri-user-search-line me-1"></i> Applicants
-                                        </a>
-                                        <form action="{{ route('jobs.destroy', $job->job_id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this job?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="dropdown-item text-danger">
-                                                <i class="ri-delete-bin-6-line me-1"></i> Delete
-                                            </button>
-                                        </form>
-                                    </div>
+                                <div class="d-flex gap-2">
+                                    <a class="btn btn-sm btn-warning" href="{{ route('jobs.show', $job->job_id) }}">
+                                        <i class="ri-eye-line me-1"></i> View
+                                    </a>
+                                    <a class="btn btn-sm btn-info" href="{{ route('jobs.edit', $job->job_id) }}">
+                                        <i class="ri-pencil-line me-1"></i> Edit
+                                    </a>
+                                    <a class="btn btn-sm btn-primary" href="{{ route('applicants.show', $job->job_id) }}">
+                                        <i class="ri-user-search-line me-1"></i> Applicants
+                                    </a>
+                                    <form action="{{ route('jobs.destroy', $job->job_id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this job?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="ri-delete-bin-6-line me-1"></i> Delete
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>

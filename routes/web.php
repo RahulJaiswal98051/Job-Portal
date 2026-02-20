@@ -28,6 +28,14 @@ Route::post('/loginSubmit', [UserController::class, 'loginSubmit'])->name('login
 Route::get('/register', [UserController::class, 'register'])->name('register')->middleware('guest');
 Route::post('/register', [UserController::class, 'store'])->name('register')->middleware('guest');
 
+// Profile
+Route::get('/profile', [UserController::class, 'editProfile'])
+    ->name('profile.edit')
+    ->middleware(['auth']);
+Route::put('/profile', [UserController::class, 'updateProfile'])
+    ->name('profile.update')
+    ->middleware(['auth']);
+
 Route::get('/logout', [UserController::class, 'logout'])
     ->name('logout')
     ->middleware(['auth','accessibilityCheck:Super Admin,Admin,HR,Recruiter,Hiring Manager,Applicant']);
@@ -100,10 +108,22 @@ Route::post('jobs/bookmark/{job}', [BookMarkController::class, 'store'])
 Route::get('jobs/{job}', [JobController::class, 'show'])
     ->name('jobs.show')
     ->middleware(['auth', 'accessibilityCheck:Super Admin,Admin,Hiring Manager,Applicant']);
+Route::delete('jobs/bookmark/{bookmark}', [BookMarkController::class, 'destroy'])
+    ->name('jobs.unbookmark')
+    ->middleware(['auth', 'accessibilityCheck:Applicant']);
+
+// Admin assignment to organization
+Route::get('organizations/create-admin', [OrganizationController::class, 'createAdmin'])
+    ->name('organizations.createAdmin')
+    ->middleware(['auth','accessibilityCheck:Super Admin']);
+
+Route::post('organizations/store-admin', [OrganizationController::class, 'storeAdmin'])
+    ->name('organizations.storeAdmin')
+    ->middleware(['auth','accessibilityCheck:Super Admin']);
 
 //  organizations
 Route::resource('organizations', OrganizationController::class)
-    ->middleware(['auth','accessibilityCheck:Super Admin']);   
+    ->middleware(['auth','accessibilityCheck:Super Admin']);
 
 // departmants
 Route::resource('departments', DepartmentController::class)

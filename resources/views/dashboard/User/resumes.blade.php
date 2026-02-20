@@ -76,13 +76,13 @@
                                         <a href="{{ route('resumes.edit',  $resume->id) }}" class="btn btn-sm btn-primary px-3 ms-4 rounded-pill">
                                             <i class="lni lni-pencil me-1"></i> Edit
                                         </a>
-                                        <form action="{{ route('resumes.destroy', $resume->id) }}" method="POST" class="d-inline">
+                                        {{-- <form action="{{ route('resumes.destroy', $resume->id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger px-3 rounded-pill" onclick="return confirm('Are you sure you want to delete this resume?')">
+                                            <button type="submit" class="btn btn-sm btn-danger px-3 rounded-pill" onclick="return confirm('Are you sure you want to delete this resume? This action also delete Applications associated with this resume.')">
                                                 <i class="lni lni-trash me-1"></i> Delete
                                             </button>
-                                        </form>
+                                        </form> --}}
                                     </div>
                                 </div>
 

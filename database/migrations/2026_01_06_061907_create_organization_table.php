@@ -25,6 +25,7 @@ class CreateOrganizationTable extends Migration
             $table->string('industry_category');
             $table->enum('status',['1','0'])->default('1');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
